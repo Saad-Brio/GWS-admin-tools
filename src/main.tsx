@@ -3,14 +3,16 @@ import React from 'react';
 import { Contact } from './Contact';
 import { createRoot } from 'react-dom/client';
 import App from './App';
+import { currentPagePath } from './site-path';
 import './styles.css';
 import './refinement.css';
 import './features.css';
-const isTest = /^\/test\/?$/.test(location.pathname);
+const pagePath = currentPagePath();
+const isTest = /^\/test\/?$/.test(pagePath);
 const TestHome = React.lazy(() => import('./TestHome'));
 const page = isTest ? <React.Suspense fallback={null}><TestHome /></React.Suspense>
-  : /^\/contact(?:-us)?\/?$/.test(location.pathname) ? <Contact />
-  : location.pathname.startsWith('/features') ? <Guide />
-  : location.pathname.startsWith('/about') ? <About /> : <App />;
+  : /^\/contact(?:-us)?\/?$/.test(pagePath) ? <Contact />
+  : pagePath.startsWith('/features') ? <Guide />
+  : pagePath.startsWith('/about') ? <About /> : <App />;
 createRoot(document.getElementById('root')!).render(<React.StrictMode>{page}</React.StrictMode>);
 

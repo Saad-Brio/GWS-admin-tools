@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Actions, ControlBand, SiteFooter, SiteHeader } from './App';
 import './feature-guide.css';
 import './about.css';
+import { sitePath } from './site-path';
 
 const work = [
   { name: 'Cloud', title: 'Build on the cloud', copy: 'We plan and manage cloud environments that are secure, scalable, and ready for the way your people work.', bullets: ['Cloud migration planning', 'Security and governance', 'Reliable infrastructure'] },
@@ -13,9 +14,9 @@ const work = [
 
 // Replace these placeholders with approved portrait assets, names, roles, and LinkedIn URLs.
 const people = [
-  { initials: 'CB', name: 'Corey Blakeslee', role: 'Business Development Specialist', avatar: '/avatars/corey-enhanced.png', linkedIn: 'https://www.linkedin.com/in/corey-blakeslee-45a048273/' },
-  { initials: 'MH', name: 'Mohammed Hasnain', role: 'Senior Associate Cloud Sales', avatar: '/avatars/mohammed-enhanced.png', linkedIn: 'https://www.linkedin.com/' },
-  { initials: 'SM', name: 'Sion M Cruz', role: 'Google Workspace Engineer', avatar: '/avatars/sion-enhanced.png', linkedIn: 'https://www.linkedin.com/' },
+  { initials: 'CB', name: 'Corey Blakeslee', role: 'Business Development Specialist', avatar: sitePath('/avatars/corey-enhanced.png'), linkedIn: 'https://www.linkedin.com/in/corey-blakeslee-45a048273/' },
+  { initials: 'MH', name: 'Mohammed Hasnain', role: 'Senior Associate Cloud Sales', avatar: sitePath('/avatars/mohammed-enhanced.png'), linkedIn: 'https://www.linkedin.com/' },
+  { initials: 'SM', name: 'Sion M Cruz', role: 'Google Workspace Engineer', avatar: sitePath('/avatars/sion-enhanced.png'), linkedIn: 'https://www.linkedin.com/' },
 ];
 
 const principles = [

@@ -3,6 +3,7 @@ import { ArrowRight, ArrowUpRight, Check, ChevronRight, Plus, Quote } from 'luci
 import { features, headline, SiteFooter, SiteHeader, questions, stats, subhead } from './App';
 import { moduleGroups, walkthroughs } from './feature-modules';
 import './test-home.css';
+import { sitePath } from './site-path';
 
 const modules = moduleGroups.flatMap<(typeof moduleGroups)[number]['modules'][number]>(group => group.modules);
 const get = (id: string) => modules.find(item => item.id === id)!;
@@ -17,7 +18,7 @@ const workflows = [
 
 function Buttons() {
   return <div className="th-actions">
-    <a className="th-button" href="/contact-us">Contact Us</a>
+    <a className="th-button" href={sitePath('/contact-us')}>Contact Us</a>
     <button className="th-button th-primary" type="button" disabled>Get Started</button>
   </div>;
 }
@@ -53,10 +54,10 @@ function ProductTour() {
             <h3>{title}. <span>{copy}</span></h3>
             <div className="th-demo">
               {id === 'signatures' || id === 'forwarding'
-                ? <div className="th-crop"><img src={'/product/'+id+'.jpg'} alt="" loading="lazy"/></div>
-                : <img src={'/product/'+item.image} alt="" loading="lazy"/>}
+                ? <div className="th-crop"><img src={sitePath('/product/'+id+'.jpg')} alt="" loading="lazy"/></div>
+                : <img src={sitePath('/product/'+item.image)} alt="" loading="lazy"/>}
             </div>
-            <a href={'/features#'+id}><b>Explore {item.name.toLowerCase()} <ArrowRight size={16}/></b></a>
+            <a href={sitePath('/features#'+id)}><b>Explore {item.name.toLowerCase()} <ArrowRight size={16}/></b></a>
         </article>;
       })}</div>
     </div>
@@ -84,17 +85,17 @@ export default function TestHome() {
     <SiteHeader />
     <main id="main" tabIndex={-1}>
       <section className="th-hero">
-        <a className="th-news" href="/features#groups-and-spaces"><strong>Onboarding</strong> Explore assignment rules <ChevronRight size={14}/></a>
+        <a className="th-news" href={sitePath('/features#groups-and-spaces')}><strong>Onboarding</strong> Explore assignment rules <ChevronRight size={14}/></a>
         <h1>{headline}</h1>
         <p>{subhead}</p>
         <Buttons />
-        <a className="th-note" href="/features">See all {modules.length} features <ArrowRight size={14}/></a>
+        <a className="th-note" href={sitePath('/features')}>See all {modules.length} features <ArrowRight size={14}/></a>
         <div className="th-sky">
           <div className="th-browser">
             <div><i/><i/><i/>Employee directory</div>
-            <img src="/product/directory-overview.jpg" width="2528" height="1426" alt="Explore the employee directory and its team filters" fetchPriority="high"/>
+            <img src={sitePath('/product/directory-overview.jpg')} width="2528" height="1426" alt="Explore the employee directory and its team filters" fetchPriority="high"/>
           </div>
-          <a className="th-float" href="/features#groups-and-spaces">
+          <a className="th-float" href={sitePath('/features#groups-and-spaces')}>
             <b><Check size={18}/> Assignment rules <ArrowUpRight size={16}/></b>
             <p>New hires in Engineering join the team group and project space.</p>
             <span>Engineering</span><span>Project space</span>
@@ -103,7 +104,7 @@ export default function TestHome() {
         <p className="th-trust">Supporting 60,000+ users across 600+ businesses</p>
         <div className="th-strip">{['directory','signatures','delegates','shared-drives','history'].map(id=>{
           const item=get(id);
-          return <a key={id} href={'/features#'+id}><item.icon size={22}/>{item.name}</a>;
+          return <a key={id} href={sitePath('/features#'+id)}><item.icon size={22}/>{item.name}</a>;
         })}</div>
       </section>
       <ProductTour />
@@ -113,18 +114,18 @@ export default function TestHome() {
           <small>Vacation Responder</small>
           <h3>Keep requests moving. <span>{features[1][1]}</span></h3>
           {walkthroughs.vacation.steps.map(([title,copy])=><div key={title}><Check size={16}/><div><strong>{title}</strong><p>{copy}</p></div></div>)}
-          <a href="/features#vacation"><b>Explore vacation replies <ArrowRight size={16}/></b></a>
+          <a href={sitePath('/features#vacation')}><b>Explore vacation replies <ArrowRight size={16}/></b></a>
         </div>
-        <section className="th-preview"><img src="/product/vacation-art.png" alt="" loading="lazy"/></section>
+        <section className="th-preview"><img src={sitePath('/product/vacation-art.png')} alt="" loading="lazy"/></section>
       </section>
       <section className="th-pad">
         <small>People and access</small>
-        <div className="th-split"><h2>Set up access from day one. <span>Assign shared drives and automate group access.</span></h2><a href="/features"><b>All features <ArrowRight size={16}/></b></a></div>
+        <div className="th-split"><h2>Set up access from day one. <span>Assign shared drives and automate group access.</span></h2><a href={sitePath('/features')}><b>All features <ArrowRight size={16}/></b></a></div>
         <div className="th-trio">{teams.map(id=>{
           const item=get(id);
           return <article key={id}>
-            <div><img src={'/product/'+item.image} alt="" loading="lazy"/></div>
-            <a href={'/features#'+id}><b><item.icon size={17}/>{item.name}<ArrowUpRight size={16}/></b></a>
+            <div><img src={sitePath('/product/'+item.image)} alt="" loading="lazy"/></div>
+            <a href={sitePath('/features#'+id)}><b><item.icon size={17}/>{item.name}<ArrowUpRight size={16}/></b></a>
             <p>{item.copy}</p>
           </article>;
         })}</div>
@@ -139,13 +140,13 @@ export default function TestHome() {
         <h2>Plan your rollout. <span>Talk to sales about your setup and pricing.</span></h2>
         <div className="th-plans">{workflows.map(([title,id,label])=><div key={id}>
           <strong>{title}</strong><p>{label}</p>
-          <a className="th-button th-primary" href={'/features#'+id}>View feature</a>
+          <a className="th-button th-primary" href={sitePath('/features#'+id)}>View feature</a>
           {walkthroughs[id as keyof typeof walkthroughs].steps.map(([step])=><div key={step}><Check size={15}/>{step}</div>)}
         </div>)}</div>
-        <a href="/contact-us"><b>Contact Us <ArrowRight size={16}/></b></a>
+        <a href={sitePath('/contact-us')}><b>Contact Us <ArrowRight size={16}/></b></a>
       </section>
       <section className="th-pad th-faq" id="questions">
-        <div><small>Questions</small><h2>Frequently asked questions</h2><p>Answers about email, access, and rollout.</p><a className="th-button" href="/contact-us">Contact Us</a></div>
+        <div><small>Questions</small><h2>Frequently asked questions</h2><p>Answers about email, access, and rollout.</p><a className="th-button" href={sitePath('/contact-us')}>Contact Us</a></div>
         <div>{questions.map(([q,a])=><details name="test-faq" key={q}><summary>{q}<Plus size={19}/></summary><p>{a}</p></details>)}</div>
       </section>
       <section className="th-pad th-more">
@@ -153,7 +154,7 @@ export default function TestHome() {
         <h2>Keep records current. <span>Review access and track changes.</span></h2>
         {['history','shared-contacts','domains','users'].map(id=>{
           const item=get(id);
-          return <a href={'/features#'+id} key={id}><b>{item.name}</b><p>{item.copy}</p><div><item.icon size={32}/></div></a>;
+          return <a href={sitePath('/features#'+id)} key={id}><b>{item.name}</b><p>{item.copy}</p><div><item.icon size={32}/></div></a>;
         })}
       </section>
       <section className="th-banner"><h2>Where would you start?</h2><p>Explore the features or talk through your setup with our team.</p><Buttons/></section>

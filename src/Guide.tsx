@@ -3,6 +3,7 @@ import { Check } from 'lucide-react';
 import { FeatureFAQ, SiteFooter, SiteHeader, features as homeCards, questions, ControlBand } from './App';
 import { moduleGroups, walkthroughs } from './feature-modules';
 import './feature-guide.css';
+import { currentPagePath, sitePath } from './site-path';
 
 type Feature = typeof moduleGroups[number]['modules'][number];
 const features = moduleGroups.flatMap<Feature>(group => group.modules);
@@ -49,7 +50,7 @@ function Overview() {
         {cards.map(([title, copy, file]) => {
           const feature = findFeature(file.replace('.jpg', ''));
           return <article key={feature.id} className="comp-card" id={feature.id} aria-labelledby={'name-' + feature.id}>
-            <div className="comp-art"><img src={'/product/' + feature.image} alt="" width="772" height="780" /></div>
+            <div className="comp-art"><img src={sitePath('/product/' + feature.image)} alt="" width="772" height="780" /></div>
             <div className="comp-card-copy"><h2 id={'name-' + feature.id}>{title}</h2><p>{copy}</p></div>
           </article>;
         })}
@@ -73,7 +74,7 @@ function Overview() {
       {highlights.map(([id, label, title]) => {
         const feature = findFeature(id);
         return <article className="fg-row" key={id} id={id} aria-labelledby={'name-' + id}>
-          <div className="fg-visual"><img src={'/product/' + feature.image} alt="" loading="lazy" /></div>
+          <div className="fg-visual"><img src={sitePath('/product/' + feature.image)} alt="" loading="lazy" /></div>
           <div className="fg-copy">
             <span id={'name-' + id}>{label}</span>
             <h3>{title}</h3>
@@ -91,10 +92,11 @@ export function Guide() {
   useEffect(() => {
     document.title = 'Features | Brio';
     // Keep bookmarked module URLs working after consolidation.
-    const slug = location.pathname.split('/')[2];
-    if (location.pathname !== '/features') {
+    const pagePath = currentPagePath();
+    const slug = pagePath.split('/')[2];
+    if (pagePath !== '/features') {
       const hash = features.some(item => item.id === slug) ? '#' + slug : location.hash;
-      history.replaceState(null, '', '/features' + location.search + hash);
+      history.replaceState(null, '', sitePath('/features') + location.search + hash);
     }
     const aliases: Record<string, string> = {
       'feature-index': 'modules', tools: 'modules', gmail: 'modules',

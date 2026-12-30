@@ -6,7 +6,7 @@ await fs.mkdir('artifacts', {recursive:true});
 const browser = await chromium.launch({headless:true, channel:process.env.BROWSER_CHANNEL || 'chrome'});
 const page = await browser.newPage({viewport:{width:1440,height:1000},deviceScaleFactor:1});
 const errors=[];
-const baseUrl=process.env.SITE_URL || 'http://127.0.0.1:5180';
+const baseUrl=process.env.SITE_URL || 'http://127.0.0.1:5180/GWS-admin-tools/';
 page.on('pageerror',error=>errors.push(error.message));
 await page.goto(baseUrl,{waitUntil:'networkidle'});
 await page.evaluate(()=>document.fonts.ready);

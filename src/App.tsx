@@ -4,6 +4,7 @@ import { ArrowRight, Menu, Plus, Search, X } from 'lucide-react';
 import '@fontsource-variable/montserrat';
 import './styles.css';
 import './home-comp.css';
+import { sitePath } from './site-path';
 
 export const features = [
   ['Design & maintain signature templates','Build reusable templates, preview before sending, assign to users, groups, or the directory, and deploy.','signatures.jpg'],
@@ -26,10 +27,10 @@ export const questions = [
 ];
 
 export function Logo({ href = "#home" }: { href?: string }) {
-  return <a className="comp-logo" href={href}><img src="/favicon.svg" alt="GWS Admin Tools home" width="44" height="44" /></a>;
+  return <a className="comp-logo" href={href}><img src={sitePath('/favicon.svg')} alt="GWS Admin Tools home" width="44" height="44" /></a>;
 }
 
-export function Actions({ start, contact = "/contact-us", startLabel = "Get Started" }: { start?: string; contact?: string; startLabel?: string } = {}) {
+export function Actions({ start, contact = sitePath('/contact-us'), startLabel = "Get Started" }: { start?: string; contact?: string; startLabel?: string } = {}) {
   const label = <>{startLabel} <span className="comp-action-arrow"><ArrowRight size={12} aria-hidden="true" /></span></>;
   return <div className="actions comp-actions">
     {start ? <a className="yellow" href={start}>{label}</a> : <button className="yellow" type="button" disabled>{label}</button>}
@@ -41,8 +42,8 @@ export const featureArt = ['signature', 'vacation', 'delegates', 'recall', 'forw
 
 export function FeatureCard({ title, copy, art, wide, slug }: { title: string; copy: string; art: string; wide: boolean; slug: string }) {
   return <article className={`comp-card${wide ? ' comp-wide' : ''}`}>
-    <div className="comp-art"><img src={`/product/${art}-art.png`} alt="" loading="lazy" width={wide ? 1192 : 772} height={wide ? 640 : 780} /></div>
-    <div className="comp-card-copy"><h3><a href={`/features#${slug}`}>{title}</a></h3><p>{copy}</p></div>
+    <div className="comp-art"><img src={sitePath(`/product/${art}-art.png`)} alt="" loading="lazy" width={wide ? 1192 : 772} height={wide ? 640 : 780} /></div>
+    <div className="comp-card-copy"><h3><a href={sitePath(`/features#${slug}`)}>{title}</a></h3><p>{copy}</p></div>
   </article>;
 }
 
@@ -57,7 +58,7 @@ export function SiteHeader({ guide = false, active }: { guide?: boolean; active?
   });
   const [open, setOpen] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
-  const home = guide ? '/' : '';
+  const home = guide ? sitePath('/') : '';
 
   return <>
     <a className="site-skip" href="#main">Skip to content</a>
@@ -75,16 +76,16 @@ export function SiteHeader({ guide = false, active }: { guide?: boolean; active?
         if ((event.target as Element).closest('a')) setOpen(false);
       }}>
         <a href={home || '#home'} aria-current={!guide && !active ? 'page' : undefined}>Home</a>
-        <a href="/features" aria-current={active === 'features' ? 'page' : undefined}>Features</a>
-        <a href="/about" aria-current={active === 'about' ? 'page' : undefined}>About Us</a>
+        <a href={sitePath('/features')} aria-current={active === 'features' ? 'page' : undefined}>Features</a>
+        <a href={sitePath('/about')} aria-current={active === 'about' ? 'page' : undefined}>About Us</a>
         <button className="fg-search" aria-label="Search features" onClick={() => dialog.current?.showModal()}><Search aria-hidden="true" /></button>
-        <a className="site-contact" href="/contact-us" aria-current={active === 'contact' ? 'page' : undefined}>Contact Us</a>
+        <a className="site-contact" href={sitePath('/contact-us')} aria-current={active === 'contact' ? 'page' : undefined}>Contact Us</a>
       </nav>
     </header>
     <dialog className="fg-dialog" ref={dialog} aria-label="Search features" onClose={() => setQuery('')}>
       <div><input type="search" aria-label="Search features" placeholder="Search features" autoFocus value={query} onChange={event => setQuery(event.target.value)} />
         <button aria-label="Close search" onClick={() => dialog.current?.close()}><X aria-hidden="true" /></button></div>
-      {matches.map(item => <a key={item.id} onClick={() => { dialog.current?.close(); setOpen(false); }} href={'/features#' + item.id}><item.icon size={18} aria-hidden="true" />{item.name}</a>)}
+      {matches.map(item => <a key={item.id} onClick={() => { dialog.current?.close(); setOpen(false); }} href={sitePath('/features#' + item.id)}><item.icon size={18} aria-hidden="true" />{item.name}</a>)}
       {!matches.length && <p role="status">No features found. Try another keyword.</p>}
     </dialog>
   </>;
@@ -104,7 +105,7 @@ export default function App() {
       <section className="hero">
         <div className="hero-copy"><h1>Make Workspace Management Feel Effortless</h1><p>{subhead}</p><Actions /></div>
         <img className="hero-stage"
-          src="/product/acp-directory.png"
+          src={sitePath('/product/acp-directory.png')}
           width="3840" height="2166"
           alt="Employee directory with department filters, organizational units and account status" fetchPriority="high" />
       </section>
@@ -135,7 +136,7 @@ export function SiteFooter() {
     <footer className="comp-footer" id="contact">
       <div className="comp-footer-grid">
         <div className="comp-footer-brand">
-          <Logo href="/" />
+          <Logo href={sitePath('/')} />
           <p>Technology is a wondrous tool. We help you use it with enthusiasm and joy, so that each person feels more capable, happy and is able to add significant value at work.</p>
           <ul className="comp-policies">
             <li><a href="https://www.briotech.com/privacy-policy">Privacy Policy</a></li>
@@ -146,8 +147,8 @@ export function SiteFooter() {
         </div>
         <div className="comp-footer-links">
           <h2>Useful links</h2>
-          <nav aria-label="Footer navigation"><a href="/">Home</a><a href="/features">Features</a><a href="/contact-us">Contact Us</a><a href="/about">About Us</a></nav>
-          <img src="/product/home-socials.png" width="60" height="17" alt="LinkedIn, X and YouTube" />
+          <nav aria-label="Footer navigation"><a href={sitePath('/')}>Home</a><a href={sitePath('/features')}>Features</a><a href={sitePath('/contact-us')}>Contact Us</a><a href={sitePath('/about')}>About Us</a></nav>
+          <img src={sitePath('/product/home-socials.png')} width="60" height="17" alt="LinkedIn, X and YouTube" />
         </div>
         <div className="comp-footer-contact">
           <h2>Contact</h2>
