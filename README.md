@@ -11,6 +11,12 @@ npm run dev
 
 Build with `npm run build`; serve the build with `npm run preview`.
 
+## GitHub Pages deployment
+
+Before running the deployment workflow, enable GitHub Pages in [Settings → Pages](https://github.com/Saad-Brio/GWS-admin-tools/settings/pages) and select **GitHub Actions** as the build and deployment source. This is a one-time repository administrator setup; the workflow's default `GITHUB_TOKEN` cannot enable Pages.
+
+The workflow checks Pages configuration before building and deploys pushes to `main`, or can be run manually from Actions. If deployment fails with `404 Not Found` and `Ensure GitHub Pages has been enabled`, complete the setup above, then rerun the workflow.
+
 ## Included
 
 - Responsive home, product capabilities, workflows, approach, FAQs, enquiry, and footer.
